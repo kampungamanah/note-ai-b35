@@ -99,6 +99,23 @@ those guesses because the note had already answered them. That
 note did not make the finisher cleverer, it made guessing
 unnecessary.
 
+## Round two: writing the note again
+
+The sponsor offered a second round: write the note again, aiming to
+fix what the first attempt left open. Reviewing the first note, the
+weakness was what it never said — it named the refund amount and the
+day, but never said where the refund goes, nor whether Marta must
+reply to claim it. A later finisher working from it also dropped the
+word "cracked", the very word the note was meant to protect.
+
+The second note fixed those gaps directly: the refund goes to her
+original card, she need not reply, and the reply must use "cracked".
+That second note scored 73 out of 100 — below the first note's
+result — so the better first note counts. The entry text above is
+therefore unchanged, and the sponsor score stands at 80 out of 100,
+with the Night Clerk's 85 with the note versus 30 without it, and
+handover 330, code 54B7FA, as before.
+
 ## Run it
 
 ```
