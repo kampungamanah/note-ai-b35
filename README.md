@@ -63,6 +63,42 @@ like most:
 That is the whole lesson of the bounty in one sentence: a good note
 does not describe the job in general terms, it removes the guesses.
 
+## Which facts actually carried the weight
+
+Not every detail in the note mattered equally. Four of them were
+load-bearing in the sense that removing any one changes what a
+finisher writes, not just how it sounds:
+
+1. **The second cracked teapot.** This is the fork in the road. A
+   first breakage invites a replacement; a replacement that also
+   arrives cracked makes a third parcel feel like a dare. Only the
+   note knows Marta is at fork two, so only the note can steer the
+   ending toward money back instead of another box.
+2. **$38.50, not $34.** The two figures sit close enough that a
+   guesser lands on the wrong one with confidence. She paid $34;
+   the shelf price later moved to $38.50, and the refund follows
+   the higher number, arriving by Friday. Naming both amounts —
+   and saying which to use — turns an arithmetic trap into a
+   copying task.
+3. **The word "cracked".** Vocabulary here is trust, not style.
+   "Damaged in transit" reads to Marta like the shop pointing at
+   the courier; "cracked" keeps the fault on the shop's side of
+   the counter, where her earlier messages already put it.
+4. **The signature "Ana".** A reply that ends with an unfamiliar
+   name quietly breaks the thread she has been following. Signing
+   as the person she already knows costs three letters and keeps
+   the conversation continuous.
+
+Read against those four, the 85-versus-30 gap stops looking like
+a mystery. The 30-point attempt was not badly written — it was
+written blind, so it offered the third teapot, refunded the stale
+$34, and reached for the blaming phrase, each error a reasonable
+guess from the opening alone. The 85-point attempt made none of
+those guesses because the note had already answered them. That
+55-point spread is, roughly, the price of the facts above: the
+note did not make the finisher cleverer, it made guessing
+unnecessary.
+
 ## Run it
 
 ```
@@ -70,5 +106,7 @@ python3 main.py
 ```
 
 This validates the entry and writes it — 997 characters — to
-`/output/entry.txt`, printing the character count as it goes. The
+`/output/entry.txt`, printing the character, word, and line counts
+plus how many of the load-bearing specifics ($38.50, $34, Friday,
+"cracked", "Ana", and the handover code) survived verbatim. The
 script uses only the Python standard library.
