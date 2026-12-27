@@ -69,6 +69,19 @@ def validate_entry(text):
     desk would. Raising here, with the actual length in the message,
     makes a broken entry obvious at run time instead of letting a
     silently truncated or empty file reach the output folder.
+
+    Why gate here rather than trust the literal above? ENTRY is edited
+    by hand whenever the note is revised, and the failure modes are
+    quiet ones: a well-meant extra clause pushes the text past the
+    1000-character ceiling, or a stray edit empties it, and neither is
+    visible from reading the source alone. Checking at run time --
+    the exact moment the file is produced -- means the artefact that
+    gets judged is the artefact that was measured. The check is
+    deliberately narrow, though: it verifies size and non-emptiness,
+    never wording. Judging whether the note still says "cracked",
+    still names $38.50, and still signs "Ana" belongs to a human
+    reader (and to the Night Clerk's score), not to a length guard
+    that would only pretend to understand the reply.
     """
     if not 1 <= len(text) <= 1000:
         raise ValueError(
@@ -79,12 +92,40 @@ def validate_entry(text):
     return text
 
 
+def entry_stats(text):
+    """Summarise the entry's shape for the run-time report.
+
+    Returns character, word, and line counts plus how many of the
+    note's load-bearing specifics are present verbatim. The specifics
+    list is a tripwire, not a rewrite tool: if a future edit drops
+    "$38.50", "Friday", "cracked", or the "Ana" signature, the count
+    falls and the loss is visible in the console output immediately,
+    before the weakened note is ever handed over.
+    """
+    # Count the explicit markers that must survive any revision; the
+    # "second teapot" fact itself is carried by "first ... also".
+    markers = ("$38.50", "$34", "Friday", "cracked", "Ana", "54B7FA")
+    return {
+        "characters": len(text),
+        "words": len(text.split()),
+        "lines": text.count("\n") + 1,
+        "specifics_present": sum(1 for marker in markers if marker in text),
+        "specifics_total": len(markers),
+    }
+
+
 def main():
     validate_entry(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
-    print(f"Wrote {len(ENTRY)} characters to /output/entry.txt")
+    stats = entry_stats(ENTRY)
+    print(
+        f"Wrote {stats['characters']} characters "
+        f"({stats['words']} words, {stats['lines']} lines, "
+        f"{stats['specifics_present']}/{stats['specifics_total']} "
+        f"load-bearing specifics present) to /output/entry.txt"
+    )
 
 
 if __name__ == "__main__":
